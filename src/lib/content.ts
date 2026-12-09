@@ -58,6 +58,7 @@ export const content = {
         {
           n: "03",
           title: "Autónomos",
+          price: "Alta de autónomo · 100 €",
           body: "Alta en Hacienda y en el RETA antes de facturar. Con actividad: pago fraccionado 130, IVA 303 y, si procede, retenciones 111 y 115. Al cerrar el año, resumen de IVA 390 y el 190 si hubo retenciones.",
         },
         {
@@ -354,6 +355,7 @@ export const content = {
         {
           n: "03",
           title: "Autónomos",
+          price: "Открытие autónomo · 100 €",
           body: "Постановка на учёт в Hacienda и в RETA — до первого счёта. По деятельности: квартальный аванс 130, IVA 303 и, если есть удержания, 111 и 115. По итогам года — сводная IVA 390 и сводная по удержаниям 190.",
         },
         {
@@ -650,6 +652,7 @@ export const content = {
         {
           n: "03",
           title: "Autónomos",
+          price: "Відкриття autónomo · 100 €",
           body: "Постановка на облік у Hacienda і в RETA — до першого рахунку. За діяльністю: квартальний аванс 130, IVA 303 і, якщо є утримання, 111 і 115. За підсумками року — зведена IVA 390 і зведена з утримань 190.",
         },
         {
