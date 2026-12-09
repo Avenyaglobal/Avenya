@@ -9,38 +9,54 @@ type Profile = "autonomo" | "particular" | "sociedad" | "residente" | "other";
 
 type Errors = Partial<Record<"name" | "email" | "message" | "gdpr" | "send", string>>;
 
-const PROFILE_ES: Record<Profile, string> = {
-  autonomo: "Autónomo",
-  particular: "Particular",
-  sociedad: "Sociedad",
-  residente: "No residente",
-  other: "Otra",
-};
+const WHATSAPP_LABELS = {
+  es: {
+    title: "Consulta desde la web Avenya",
+    name: "Nombre",
+    email: "Email",
+    phone: "Teléfono",
+    profile: "Situación",
+  },
+  ru: {
+    title: "Заявка с сайта Avenya",
+    name: "Имя",
+    email: "Почта",
+    phone: "Телефон",
+    profile: "Статус",
+  },
+  uk: {
+    title: "Запит із сайту Avenya",
+    name: "Ім’я",
+    email: "Пошта",
+    phone: "Телефон",
+    profile: "Статус",
+  },
+} as const;
 
 const WHATSAPP = "34695343196";
 
-function whatsappText(input: {
-  name: string;
-  email: string;
-  phone: string;
-  profile: string;
-  message: string;
-}) {
-  const lines = [
-    "Consulta desde la web Avenya",
-    `Nombre: ${input.name}`,
-    `Email: ${input.email}`,
-  ];
-  if (input.phone) lines.push(`Teléfono: ${input.phone}`);
-  lines.push(`Situación: ${input.profile}`, "", input.message);
+function whatsappText(
+  lang: "es" | "ru" | "uk",
+  input: {
+    name: string;
+    email: string;
+    phone: string;
+    profile: string;
+    message: string;
+  },
+) {
+  const labels = WHATSAPP_LABELS[lang];
+  const lines = [labels.title, `${labels.name}: ${input.name}`, `${labels.email}: ${input.email}`];
+  if (input.phone) lines.push(`${labels.phone}: ${input.phone}`);
+  lines.push(`${labels.profile}: ${input.profile}`, "", input.message);
   return lines.join("\n");
 }
 
 export function ContactForm() {
-  const { t, href } = useI18n();
+  const { t, href, lang } = useI18n();
   const c = t.contact;
   const formRef = useRef<HTMLFormElement>(null);
-  const [profileLabel, setProfileLabel] = useState(PROFILE_ES.autonomo);
+  const [profileLabel, setProfileLabel] = useState(c.profiles.autonomo);
   const [draft, setDraft] = useState({ name: "", email: "", phone: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
@@ -59,7 +75,7 @@ export function ContactForm() {
     const nextProfile = (String(data.get("profile") || "autonomo") as Profile) || "autonomo";
     const nextMessage = String(data.get("message") ?? "");
     const nextGdpr = data.get("gdpr") === "on";
-    const situation = PROFILE_ES[nextProfile] ?? PROFILE_ES.autonomo;
+    const situation = c.profiles[nextProfile] ?? c.profiles.autonomo;
     setProfileLabel(situation);
     setDraft({
       name: nextName.trim(),
@@ -88,6 +104,7 @@ export function ContactForm() {
           phone: nextPhone.trim(),
           profile: situation,
           message: nextMessage.trim(),
+          lang,
         },
       });
       setDone(true);
@@ -100,7 +117,7 @@ export function ContactForm() {
   }
 
   const whatsappHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-    whatsappText({
+    whatsappText(lang, {
       name: draft.name,
       email: draft.email,
       phone: draft.phone,
