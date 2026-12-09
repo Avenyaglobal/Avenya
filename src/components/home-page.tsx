@@ -103,6 +103,9 @@ function Services() {
           <li key={item.n} className="border-t border-line pt-6">
             <p className="font-display text-sm tracking-wide text-forest">{item.n}</p>
             <h3 className="mt-2 font-display text-3xl font-medium text-ink">{item.title}</h3>
+            {"price" in item && item.price ? (
+              <p className="mt-2 text-sm font-medium text-forest">{item.price}</p>
+            ) : null}
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
               {item.body}
             </p>
