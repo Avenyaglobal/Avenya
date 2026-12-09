@@ -1,12 +1,20 @@
 const INBOX = "avenyaglobal@gmail.com";
 
+const SUBJECT = {
+  es: "Consulta web",
+  ru: "Заявка с сайта",
+  uk: "Запит із сайту",
+} as const;
+
 export async function deliverContact(input: {
   name: string;
   email: string;
   phone: string;
   profile: string;
   message: string;
+  lang: "es" | "ru" | "uk";
 }) {
+  const title = SUBJECT[input.lang] ?? SUBJECT.es;
   const response = await fetch(`https://shipmyform.com/to/${INBOX}`, {
     method: "POST",
     headers: {
@@ -23,7 +31,7 @@ export async function deliverContact(input: {
       phone: input.phone,
       profile: input.profile,
       message: input.message,
-      _subject: `Consulta web — ${input.profile} — ${input.name}`,
+      _subject: `${title} — ${input.profile} — ${input.name}`,
       _replyto: input.email,
       _gotcha: "",
     }),
